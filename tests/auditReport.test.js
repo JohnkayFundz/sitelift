@@ -65,3 +65,18 @@ test("normalizes non-array audit fields and renders available data", () => {
   assert.match(html, /No Core Web Vitals-related lab metrics were returned/);
   assert.match(html, /No Lighthouse opportunities were returned/);
 });
+
+test("splitAuditMetrics safely handles empty, missing, null, and non-array inputs", () => {
+  for (const metrics of [[], undefined, null, "invalid", {}]) {
+    assert.deepEqual(splitAuditMetrics(metrics), { webVitals: [], labMetrics: [] });
+  }
+});
+
+test("buildAuditSummary safely handles missing and null score and metric arrays", () => {
+  for (const result of [{}, { scores: undefined, metrics: undefined }, { scores: null, metrics: null }]) {
+    const summary = buildAuditSummary(result);
+    assert.match(summary, /Lighthouse category scores:/);
+    assert.match(summary, /Lab metrics:/);
+    assert.match(summary, /not field measurements/);
+  }
+});
