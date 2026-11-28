@@ -38,7 +38,7 @@ export default function AuditReportExport({ result }) {
   }
 
   function printReport() {
-    const reportWindow = window.open("", "_blank", "noopener,noreferrer,width=900,height=700");
+    const reportWindow = window.open("", "_blank", "width=900,height=700");
     if (!reportWindow) {
       setMessage("Allow pop-ups to print or save the report as PDF.");
       return;
@@ -54,6 +54,7 @@ export default function AuditReportExport({ result }) {
       `<li><strong>${escapeHtml(item.title)}</strong><br>${escapeHtml(item.displayValue || "")}<p>${escapeHtml(item.description || "")}</p></li>`
     ).join("");
 
+    reportWindow.opener = null;
     reportWindow.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>SiteLift Audit Report</title>
       <style>body{font:15px/1.6 Arial,sans-serif;color:#17233b;margin:40px auto;max-width:850px;padding:0 24px}
       header{border-bottom:3px solid #2459e0;padding-bottom:18px;margin-bottom:26px}h1{margin:0;color:#172b50}
