@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import "./App.css";
 import AuditReportExport from "./components/AuditReportExport.jsx";
 import FixMyWebsiteOffer from "./components/FixMyWebsiteOffer.jsx";
+import AuditResultDetails from "./components/AuditResultDetails.jsx";
 
 const WHATSAPP_NUMBER = "2348188880165";
 
@@ -305,47 +306,7 @@ function App() {
                   </div>
                   <span className="audit-timestamp">{new Date(auditResult.fetchedAt).toLocaleString()}</span>
                 </div>
-                <div className="score-grid">
-                  {auditResult.scores.map((score) => (
-                    <article className="score-card" key={score.key}>
-                      <div className={`score-ring score-${score.rating}`}><strong>{score.value ?? "—"}</strong></div>
-                      <h4>{score.label}</h4>
-                      <span className={`score-rating rating-${score.rating}`}>{score.ratingLabel}</span>
-                    </article>
-                  ))}
-                </div>
-                <AuditReportExport result={auditResult} />
-                <div className="audit-details-grid">
-                  <article className="audit-detail-card">
-                    <h4>Core Web Vitals-related lab metrics</h4>
-                    <p className="metric-explainer">LCP and CLS are measured in this Lighthouse lab run. They are not real-user field data; INP is not measured by this report.</p>
-                    <dl className="metrics-list">
-                      {auditResult.metrics.filter((metric) => ["largest-contentful-paint", "cumulative-layout-shift"].includes(metric.key)).map((metric) => (
-                        <div key={metric.key}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>
-                      ))}
-                    </dl>
-                    <h4 className="lab-metrics-heading">Other Lighthouse lab metrics</h4>
-                    <dl className="metrics-list">
-                      {auditResult.metrics.filter((metric) => !["largest-contentful-paint", "cumulative-layout-shift"].includes(metric.key)).map((metric) => (
-                        <div key={metric.key}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>
-                      ))}
-                    </dl>
-                  </article>
-                  <article className="audit-detail-card">
-                    <h4>Recommended improvements</h4>
-                    {auditResult.opportunities.length ? (
-                      <ul className="opportunity-list">
-                        {auditResult.opportunities.map((item) => (
-                          <li key={item.id}>
-                            <strong>{item.title}</strong>
-                            {item.displayValue && <span>{item.displayValue}</span>}
-                            <p>{item.description}</p>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : <p>No Lighthouse opportunities were returned for this run. Review the category scores and rerun if needed.</p>}
-                  </article>
-                </div>
+                <AuditResultDetails result={auditResult} />
                 <div className="result-cta">
                   <div>
                     <strong>Want help fixing these findings?</strong>
