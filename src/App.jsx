@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import "./App.css";
+import AuditReportExport from "./components/AuditReportExport.jsx";
+import FixMyWebsiteOffer from "./components/FixMyWebsiteOffer.jsx";
 
 const checklist = [
   {
@@ -310,11 +312,19 @@ function App() {
                     </article>
                   ))}
                 </div>
+                <AuditReportExport result={auditResult} />
                 <div className="audit-details-grid">
                   <article className="audit-detail-card">
-                    <h4>Core Web Vitals & loading metrics</h4>
+                    <h4>Core Web Vitals-related lab metrics</h4>
+                    <p className="metric-explainer">LCP and CLS are measured in this Lighthouse lab run. They are not real-user field data; INP is not measured by this report.</p>
                     <dl className="metrics-list">
-                      {auditResult.metrics.map((metric) => (
+                      {auditResult.metrics.filter((metric) => ["largest-contentful-paint", "cumulative-layout-shift"].includes(metric.key)).map((metric) => (
+                        <div key={metric.key}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>
+                      ))}
+                    </dl>
+                    <h4 className="lab-metrics-heading">Other Lighthouse lab metrics</h4>
+                    <dl className="metrics-list">
+                      {auditResult.metrics.filter((metric) => !["largest-contentful-paint", "cumulative-layout-shift"].includes(metric.key)).map((metric) => (
                         <div key={metric.key}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>
                       ))}
                     </dl>
@@ -346,6 +356,8 @@ function App() {
             )}
           </form>
         </section>
+
+        <FixMyWebsiteOffer />
 
         <section className="conversion-section" id="get-help">
           <div className="conversion-copy">
