@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { buildAuditSummary, splitAuditMetrics } from "../src/utils/auditReport.js";
+import AuditResultDetails from "../src/components/AuditResultDetails.jsx";
 
 test("separates LCP and CLS from Lighthouse lab-only metrics", () => {
   const result = splitAuditMetrics([
@@ -28,4 +31,37 @@ test("builds a shareable summary without claiming rankings or field data", () =>
   assert.match(summary, /https:\/\/example\.com\//);
   assert.match(summary, /Performance: 82\/100/);
   assert.match(summary, /not field measurements/);
+});
+
+test("renders explicit empty states for empty audit result arrays", () => {
+  const html = renderToStaticMarkup(createElement(AuditResultDetails, {
+    result: { scores: [], metrics: [], opportunities: [] }
+  }));
+  assert.match(html, /No Lighthouse category scores were returned/);
+  assert.match(html, /No Core Web Vitals-related lab metrics were returned/);
+  assert.match(html, /No additional Lighthouse lab or loading metrics were returned/);
+  assert.match(html, /No Lighthouse opportunities were returned/);
+});
+
+test("normalizes missing and null audit arrays without throwing", () => {
+  for (const result of [{}, { scores: undefined, metrics: undefined, opportunities: undefined }, { scores: null, metrics: null, opportunities: null }]) {
+    const html = renderToStaticMarkup(createElement(AuditResultDetails, { result }));
+    assert.match(html, /No Lighthouse category scores were returned/);
+    assert.match(html, /No Core Web Vitals-related lab metrics were returned/);
+    assert.match(html, /No additional Lighthouse lab or loading metrics were returned/);
+    assert.match(html, /No Lighthouse opportunities were returned/);
+  }
+});
+
+test("normalizes non-array audit fields and renders available data", () => {
+  const html = renderToStaticMarkup(createElement(AuditResultDetails, {
+    result: {
+      scores: "not-an-array",
+      metrics: null,
+      opportunities: {},
+    }
+  }));
+  assert.match(html, /No Lighthouse category scores were returned/);
+  assert.match(html, /No Core Web Vitals-related lab metrics were returned/);
+  assert.match(html, /No Lighthouse opportunities were returned/);
 });
