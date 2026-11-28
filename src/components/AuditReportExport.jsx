@@ -47,7 +47,10 @@ export default function AuditReportExport({ result }) {
     const scoreRows = (result.scores || []).map((score) =>
       `<tr><td>${escapeHtml(score.label)}</td><td>${escapeHtml(score.value ?? "—")}/100</td><td>${escapeHtml(score.ratingLabel || "")}</td></tr>`
     ).join("");
-    const metricRows = (result.metrics || []).map((metric) =>
+    const webVitalRows = webVitals.map((metric) =>
+      `<tr><td>${escapeHtml(metric.label)}</td><td>${escapeHtml(metric.value)}</td></tr>`
+    ).join("");
+    const labMetricRows = labMetrics.map((metric) =>
       `<tr><td>${escapeHtml(metric.label)}</td><td>${escapeHtml(metric.value)}</td></tr>`
     ).join("");
     const opportunityRows = (result.opportunities || []).map((item) =>
@@ -67,8 +70,10 @@ export default function AuditReportExport({ result }) {
       <strong>Device:</strong> ${escapeHtml(result.strategy)}<br>
       <strong>Tested:</strong> ${escapeHtml(result.fetchedAt ? new Date(result.fetchedAt).toLocaleString() : "Not available")}</p></header>
       <h2>Lighthouse category scores</h2><table><thead><tr><th>Category</th><th>Score</th><th>Rating</th></tr></thead><tbody>${scoreRows}</tbody></table>
-      <h2>Lab measurements</h2><p class="muted">LCP and CLS are Core Web Vitals-related metrics measured in this Lighthouse lab run. They are not real-user field data. INP is not measured by this report.</p>
-      <table><thead><tr><th>Metric</th><th>Result</th></tr></thead><tbody>${metricRows}</tbody></table>
+      <h2>Core Web Vitals-related lab diagnostics</h2><p class="muted">LCP and CLS are measured in this Lighthouse lab run. They are not real-user field data. INP is not measured by this report.</p>
+      <table><thead><tr><th>Metric</th><th>Result</th></tr></thead><tbody>${webVitalRows || "<tr><td colspan='2'>No Core Web Vitals-related metrics returned.</td></tr>"}</tbody></table>
+      <h2>Other lab and loading metrics</h2>
+      <table><thead><tr><th>Metric</th><th>Result</th></tr></thead><tbody>${labMetricRows || "<tr><td colspan='2'>No additional lab metrics returned.</td></tr>"}</tbody></table>
       <h2>Recommended improvements</h2><ol>${opportunityRows || "<li>No opportunities were returned for this run.</li>"}</ol>
       <p class="notice">This report reflects an automated Lighthouse lab test. Results can vary between runs and do not guarantee search rankings, traffic, sales, or real-world user experience. Google may return no field data for low-traffic websites.</p>
       <script>window.onload=()=>window.print()</script></body></html>`);
