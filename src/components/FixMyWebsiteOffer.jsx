@@ -1,4 +1,4 @@
-const WHATSAPP_NUMBER = "2348188840165";
+const WHATSAPP_NUMBER = "2348188880165";
 
 export default function FixMyWebsiteOffer() {
   const message = [
