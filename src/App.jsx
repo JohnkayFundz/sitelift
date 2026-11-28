@@ -307,6 +307,7 @@ function App() {
                   <span className="audit-timestamp">{new Date(auditResult.fetchedAt).toLocaleString()}</span>
                 </div>
                 <AuditResultDetails result={auditResult} />
+                <AuditReportExport result={auditResult} />
                 <div className="result-cta">
                   <div>
                     <strong>Want help fixing these findings?</strong>
