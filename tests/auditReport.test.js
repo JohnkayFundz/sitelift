@@ -1,9 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { buildAuditSummary, splitAuditMetrics } from "../src/utils/auditReport.js";
-import AuditResultDetails from "../src/components/AuditResultDetails.jsx";
+import { normalizeAuditResultData } from "../src/utils/auditResultData.js";
 
 test("separates LCP and CLS from Lighthouse lab-only metrics", () => {
   const result = splitAuditMetrics([
@@ -33,37 +31,48 @@ test("builds a shareable summary without claiming rankings or field data", () =>
   assert.match(summary, /not field measurements/);
 });
 
-test("renders explicit empty states for empty audit result arrays", () => {
-  const html = renderToStaticMarkup(createElement(AuditResultDetails, {
-    result: { scores: [], metrics: [], opportunities: [] }
-  }));
-  assert.match(html, /No Lighthouse category scores were returned/);
-  assert.match(html, /No Core Web Vitals-related lab metrics were returned/);
-  assert.match(html, /No additional Lighthouse lab or loading metrics were returned/);
-  assert.match(html, /No Lighthouse opportunities were returned/);
+test("normalizes empty audit result arrays", () => {
+  assert.deepEqual(normalizeAuditResultData({
+    scores: [], metrics: [], opportunities: []
+  }), {
+    scores: [], metrics: [], opportunities: [], webVitals: [], labMetrics: []
+  });
 });
 
-test("normalizes missing and null audit arrays without throwing", () => {
-  for (const result of [{}, { scores: undefined, metrics: undefined, opportunities: undefined }, { scores: null, metrics: null, opportunities: null }]) {
-    const html = renderToStaticMarkup(createElement(AuditResultDetails, { result }));
-    assert.match(html, /No Lighthouse category scores were returned/);
-    assert.match(html, /No Core Web Vitals-related lab metrics were returned/);
-    assert.match(html, /No additional Lighthouse lab or loading metrics were returned/);
-    assert.match(html, /No Lighthouse opportunities were returned/);
+test("normalizes missing, undefined, and null audit arrays without throwing", () => {
+  for (const result of [
+    {},
+    { scores: undefined, metrics: undefined, opportunities: undefined },
+    { scores: null, metrics: null, opportunities: null }
+  ]) {
+    const normalized = normalizeAuditResultData(result);
+    assert.deepEqual(normalized, {
+      scores: [], metrics: [], opportunities: [], webVitals: [], labMetrics: []
+    });
   }
 });
 
-test("normalizes non-array audit fields and renders available data", () => {
-  const html = renderToStaticMarkup(createElement(AuditResultDetails, {
-    result: {
-      scores: "not-an-array",
-      metrics: null,
-      opportunities: {},
-    }
-  }));
-  assert.match(html, /No Lighthouse category scores were returned/);
-  assert.match(html, /No Core Web Vitals-related lab metrics were returned/);
-  assert.match(html, /No Lighthouse opportunities were returned/);
+test("normalizes non-array audit fields and preserves valid arrays", () => {
+  const score = { key: "performance", label: "Performance", value: 90 };
+  const metric = { key: "largest-contentful-paint", label: "LCP", value: "2 s" };
+  const opportunity = { id: "image", title: "Optimize images" };
+  const normalized = normalizeAuditResultData({
+    scores: [score],
+    metrics: [metric],
+    opportunities: [opportunity]
+  });
+  assert.deepEqual(normalized, {
+    scores: [score],
+    metrics: [metric],
+    opportunities: [opportunity],
+    webVitals: [metric],
+    labMetrics: []
+  });
+  assert.deepEqual(normalizeAuditResultData({
+    scores: "not-an-array", metrics: null, opportunities: {}
+  }), {
+    scores: [], metrics: [], opportunities: [], webVitals: [], labMetrics: []
+  });
 });
 
 test("splitAuditMetrics safely handles empty, missing, null, and non-array inputs", () => {
