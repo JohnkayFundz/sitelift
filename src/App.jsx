@@ -3,6 +3,8 @@ import "./App.css";
 import AuditReportExport from "./components/AuditReportExport.jsx";
 import FixMyWebsiteOffer from "./components/FixMyWebsiteOffer.jsx";
 
+const WHATSAPP_NUMBER = "2348188880165";
+
 const checklist = [
   {
     category: "First Impressions & Trust",
@@ -349,7 +351,7 @@ function App() {
                     <strong>Want help fixing these findings?</strong>
                     <p>Send this website address to JohnKay Fundz to discuss practical next steps.</p>
                   </div>
-                  <a className="button button-primary" href={`https://wa.me/2348188840165?text=${encodeURIComponent(`Hi JohnKay, I ran a SiteLift audit for ${auditResult.finalUrl || auditResult.url} and would like help improving it.`)}`} target="_blank" rel="noreferrer">Discuss improvements ↗</a>
+                  <a className="button button-primary" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi JohnKay, I ran a SiteLift audit for ${auditResult.finalUrl || auditResult.url} and would like help improving it.`)}`} target="_blank" rel="noreferrer">Discuss improvements ↗</a>
                 </div>
                 <p className="checklist-disclaimer">These results reflect an automated Lighthouse lab test, not a guarantee of search ranking or real-world user experience. Google may return no field data for low-traffic websites.</p>
               </section>
@@ -371,7 +373,7 @@ function App() {
             <div className="conversion-actions">
               <a
                 className="button button-primary"
-                href="https://wa.me/2348188840165?text=Hi%20JohnKay%2C%20I%20used%20SiteLift%20and%20would%20like%20help%20improving%20my%20website.%20My%20website%20is%3A%20"
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hi%20JohnKay%2C%20I%20used%20SiteLift%20and%20would%20like%20help%20improving%20my%20website.%20My%20website%20is%3A%20`}
                 target="_blank"
                 rel="noreferrer"
               >
