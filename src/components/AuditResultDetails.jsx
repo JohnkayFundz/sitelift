@@ -1,4 +1,3 @@
-import React from "react";
 import { CORE_WEB_VITAL_LAB_KEYS } from "../utils/auditReport.js";
 
 export default function AuditResultDetails({ result }) {
