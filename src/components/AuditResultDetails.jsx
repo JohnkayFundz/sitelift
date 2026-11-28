@@ -1,11 +1,7 @@
-import { CORE_WEB_VITAL_LAB_KEYS } from "../utils/auditReport.js";
+import { normalizeAuditResultData } from "../utils/auditResultData.js";
 
 export default function AuditResultDetails({ result }) {
-  const scores = Array.isArray(result?.scores) ? result.scores : [];
-  const metrics = Array.isArray(result?.metrics) ? result.metrics : [];
-  const opportunities = Array.isArray(result?.opportunities) ? result.opportunities : [];
-  const webVitals = metrics.filter((metric) => CORE_WEB_VITAL_LAB_KEYS.has(metric.key));
-  const labMetrics = metrics.filter((metric) => !CORE_WEB_VITAL_LAB_KEYS.has(metric.key));
+  const { scores, webVitals, labMetrics, opportunities } = normalizeAuditResultData(result);
 
   return (
     <>
