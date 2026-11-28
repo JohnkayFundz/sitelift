@@ -21,3 +21,32 @@
 .result-cta .button{flex-shrink:0}
 @media(max-width:850px){.conversion-section{width:min(100% - 32px,650px);grid-template-columns:1fr;padding:28px 22px;gap:22px}}
 @media(max-width:560px){.conversion-section{padding:25px 16px}.conversion-actions{align-items:stretch}.conversion-actions .button{flex:1 1 100%}.result-cta{align-items:stretch;flex-direction:column}}
+
+
+/* SiteLift report export and paid tune-up offer */
+.metric-explainer{margin:-7px 0 12px;color:#78859b;font-size:10px;line-height:1.6}
+.lab-metrics-heading{margin-top:22px!important;padding-top:15px;border-top:1px solid #eef1f6}
+.report-export-card{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:16px;padding:19px;border:1px solid #dce6f8;border-radius:15px;background:#f7f9ff}
+.report-export-card>div:first-child{min-width:180px}
+.report-export-card strong{color:#26344d;font-size:13px}
+.report-export-card p{margin:5px 0 0;color:#718099;font-size:11px;line-height:1.6}
+.report-export-actions{display:flex;flex-wrap:wrap;gap:8px}
+.report-export-actions .button{min-height:40px;padding:10px 13px;font-size:11px;cursor:pointer}
+.report-status{flex-basis:100%;color:#2459e0!important}
+.package-section{width:min(1160px,calc(100% - 48px));margin:0 auto 34px;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:34px;border:1px solid #dfe7f5;border-radius:22px;background:#fff;box-shadow:0 16px 45px #172b500d}
+.package-copy h2{max-width:600px;margin:10px 0 12px;color:#26344d;font-size:clamp(27px,3.2vw,38px);line-height:1.15;letter-spacing:-1px}
+.package-copy>p{max-width:600px;color:#718099;font-size:12px;line-height:1.8}
+.package-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;margin:20px 0 13px}
+.package-price strong{color:#2459e0;font-size:34px;letter-spacing:-1.5px}
+.package-price span{color:#7b879a;font-size:11px}
+.package-payment{display:grid;gap:5px;margin:0 0 20px;padding:14px;border-radius:12px;background:#f1f5ff}
+.package-payment strong{color:#26344d;font-size:13px}
+.package-payment span,.package-payment-note{color:#718099;font-size:11px;line-height:1.65}
+.package-payment-note{margin-top:13px!important}
+.package-includes{padding:23px;border-radius:15px;background:#f7f9fc}
+.package-includes h3{margin:0 0 12px;color:#26344d;font-size:14px}
+.package-includes h3:not(:first-child){margin-top:23px}
+.package-includes ul{margin:0;padding-left:19px;color:#65738b;font-size:11px;line-height:1.85}
+.package-includes p{color:#718099;font-size:11px;line-height:1.8}
+@media(max-width:850px){.report-export-card{align-items:flex-start;flex-direction:column}.package-section{width:min(100% - 32px,650px);grid-template-columns:1fr;padding:26px 22px;gap:20px}}
+@media(max-width:560px){.report-export-actions{width:100%;display:grid;grid-template-columns:1fr}.package-section{padding:24px 16px}}
