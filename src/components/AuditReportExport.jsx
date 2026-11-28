@@ -44,7 +44,9 @@ export default function AuditReportExport({ result }) {
       return;
     }
 
-    const scoreRows = (result.scores || []).map((score) =>
+    const scores = Array.isArray(result.scores) ? result.scores : [];
+    const opportunities = Array.isArray(result.opportunities) ? result.opportunities : [];
+    const scoreRows = scores.map((score) =>
       `<tr><td>${escapeHtml(score.label)}</td><td>${escapeHtml(score.value ?? "—")}/100</td><td>${escapeHtml(score.ratingLabel || "")}</td></tr>`
     ).join("");
     const webVitalRows = webVitals.map((metric) =>
@@ -53,7 +55,7 @@ export default function AuditReportExport({ result }) {
     const labMetricRows = labMetrics.map((metric) =>
       `<tr><td>${escapeHtml(metric.label)}</td><td>${escapeHtml(metric.value)}</td></tr>`
     ).join("");
-    const opportunityRows = (result.opportunities || []).map((item) =>
+    const opportunityRows = opportunities.map((item) =>
       `<li><strong>${escapeHtml(item.title)}</strong><br>${escapeHtml(item.displayValue || "")}<p>${escapeHtml(item.description || "")}</p></li>`
     ).join("");
 
