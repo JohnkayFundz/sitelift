@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, production-readiness-hardening]
+    branches: [main, production-readiness-hardening, feat/sitelift-report-and-funnel]
 
 permissions:
   contents: read

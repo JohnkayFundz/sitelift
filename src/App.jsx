@@ -1,5 +1,10 @@
 import { useMemo, useState } from "react";
 import "./App.css";
+import AuditReportExport from "./components/AuditReportExport.jsx";
+import FixMyWebsiteOffer from "./components/FixMyWebsiteOffer.jsx";
+import AuditResultDetails from "./components/AuditResultDetails.jsx";
+
+const WHATSAPP_NUMBER = "2348188880165";
 
 const checklist = [
   {
@@ -301,51 +306,22 @@ function App() {
                   </div>
                   <span className="audit-timestamp">{new Date(auditResult.fetchedAt).toLocaleString()}</span>
                 </div>
-                <div className="score-grid">
-                  {auditResult.scores.map((score) => (
-                    <article className="score-card" key={score.key}>
-                      <div className={`score-ring score-${score.rating}`}><strong>{score.value ?? "—"}</strong></div>
-                      <h4>{score.label}</h4>
-                      <span className={`score-rating rating-${score.rating}`}>{score.ratingLabel}</span>
-                    </article>
-                  ))}
-                </div>
-                <div className="audit-details-grid">
-                  <article className="audit-detail-card">
-                    <h4>Core Web Vitals & loading metrics</h4>
-                    <dl className="metrics-list">
-                      {auditResult.metrics.map((metric) => (
-                        <div key={metric.key}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>
-                      ))}
-                    </dl>
-                  </article>
-                  <article className="audit-detail-card">
-                    <h4>Recommended improvements</h4>
-                    {auditResult.opportunities.length ? (
-                      <ul className="opportunity-list">
-                        {auditResult.opportunities.map((item) => (
-                          <li key={item.id}>
-                            <strong>{item.title}</strong>
-                            {item.displayValue && <span>{item.displayValue}</span>}
-                            <p>{item.description}</p>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : <p>No Lighthouse opportunities were returned for this run. Review the category scores and rerun if needed.</p>}
-                  </article>
-                </div>
+                <AuditResultDetails result={auditResult} />
+                <AuditReportExport result={auditResult} />
                 <div className="result-cta">
                   <div>
                     <strong>Want help fixing these findings?</strong>
                     <p>Send this website address to JohnKay Fundz to discuss practical next steps.</p>
                   </div>
-                  <a className="button button-primary" href={`https://wa.me/2348188840165?text=${encodeURIComponent(`Hi JohnKay, I ran a SiteLift audit for ${auditResult.finalUrl || auditResult.url} and would like help improving it.`)}`} target="_blank" rel="noreferrer">Discuss improvements ↗</a>
+                  <a className="button button-primary" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi JohnKay, I ran a SiteLift audit for ${auditResult.finalUrl || auditResult.url} and would like help improving it.`)}`} target="_blank" rel="noreferrer">Discuss improvements ↗</a>
                 </div>
                 <p className="checklist-disclaimer">These results reflect an automated Lighthouse lab test, not a guarantee of search ranking or real-world user experience. Google may return no field data for low-traffic websites.</p>
               </section>
             )}
           </form>
         </section>
+
+        <FixMyWebsiteOffer />
 
         <section className="conversion-section" id="get-help">
           <div className="conversion-copy">
@@ -359,7 +335,7 @@ function App() {
             <div className="conversion-actions">
               <a
                 className="button button-primary"
-                href="https://wa.me/2348188840165?text=Hi%20JohnKay%2C%20I%20used%20SiteLift%20and%20would%20like%20help%20improving%20my%20website.%20My%20website%20is%3A%20"
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hi%20JohnKay%2C%20I%20used%20SiteLift%20and%20would%20like%20help%20improving%20my%20website.%20My%20website%20is%3A%20`}
                 target="_blank"
                 rel="noreferrer"
               >
