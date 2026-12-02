@@ -199,6 +199,9 @@ function App() {
               <a className="button button-secondary" href="#checklist">
                 Explore the free checklist
               </a>
+              <a className="button button-secondary" href="#get-help">
+                Request a website quote <span aria-hidden="true">↗</span>
+              </a>
             </div>
 
             <div className="hero-note">
@@ -376,6 +379,9 @@ function App() {
               </a>
               <a className="button button-secondary" href="https://johnkayfundz.github.io/portfolio-website/" target="_blank" rel="noreferrer">
                 View my work
+              </a>
+              <a className="button button-secondary" href="mailto:johnkayfundz@gmail.com?subject=SiteLift%20website%20project%20enquiry&body=Hello%20John%2C%0A%0AI%27d%20like%20to%20discuss%20a%20website%20project.%0A%0ABusiness%20name%3A%0ACurrent%20website%20(if%20any)%3A%0AWhat%20I%20need%3A%0APreferred%20timeline%3A%0A%0AThank%20you.">
+                Email JohnKay ↗
               </a>
             </div>
             <p className="conversion-note">No payment required to start a conversation. Any paid work is agreed with you first.</p>
