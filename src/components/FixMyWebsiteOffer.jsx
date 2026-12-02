@@ -29,6 +29,7 @@ export default function FixMyWebsiteOffer() {
         <h3>What's included</h3>
         <ul>
           <li>One website and mutually agreed key pages.</li>
+          <li>Estimated delivery: 5–7 working days after the deposit, required access, and agreed scope are in place. Timing may vary with website condition and agreed work.</li>
           <li>Mobile responsiveness and layout fixes within the agreed scope.</li>
           <li>Image, asset, and loading-performance improvements.</li>
           <li>Technical SEO basics: titles, meta descriptions, heading structure, and indexing hygiene.</li>
