@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132d27">
+  <meta name="description" content="A fictional, private real-estate website concept demonstrating property discovery and enquiry flows.">
+  <title>Haven & Key | Property Showcase Demo</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#192923;background:#f7f8f4;font-synthesis:none;text-rendering:optimizeLegibility;--green:#173c32;--lime:#d7ef9b;--muted:#68756e;--line:#e4e9e1}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px}.demo-banner{background:#fff0ce;color:#684b12;text-align:center;padding:10px 16px;font-size:12px;font-weight:800;letter-spacing:.02em}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.top{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;color:var(--green);font-weight:900;letter-spacing:-.7px;font-size:20px}.brand-mark{display:grid;place-items:center;width:39px;height:39px;background:var(--green);color:var(--lime);border-radius:13px;font-size:20px}.nav{display:flex;align-items:center;gap:26px;font-size:13px;font-weight:700;color:#53645a}.nav a,.brand{text-decoration:none}.nav a:hover{color:var(--green)}.nav .contact{background:var(--green);color:white;padding:12px 17px;border-radius:9px}.hero{position:relative;overflow:hidden;background:var(--green);color:white;border-radius:22px;padding:clamp(32px,6vw,74px);min-height:390px;display:flex;align-items:center}.hero:after{content:"";position:absolute;width:440px;height:440px;border:1px solid #ffffff22;border-radius:50%;right:-80px;top:-90px;box-shadow:0 0 0 50px #ffffff08,0 0 0 100px #ffffff06}.hero-copy{position:relative;z-index:1;max-width:620px}.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.8px;text-transform:uppercase;color:var(--lime)}h1{font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-3px;margin:18px 0}.hero p{max-width:500px;color:#d2ddd5;line-height:1.7;font-size:15px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9px;padding:13px 18px;background:var(--lime);color:#18352c;font-weight:850;text-decoration:none;font-size:13px;cursor:pointer}.btn.ghost{background:#ffffff14;color:white;border:1px solid #ffffff4a}.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:35px}.stats strong{display:block;font-size:19px}.stats span{display:block;color:#c4d1c8;font-size:11px;margin-top:3px}.section{padding:66px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}.kicker{font-size:10px;letter-spacing:1.7px;color:#65846f;font-weight:900;text-transform:uppercase}.section h2{font-size:clamp(27px,4vw,38px);letter-spacing:-1.5px;color:#1b3028;margin:8px 0}.section-head p{max-width:430px;color:var(--muted);font-size:13px;line-height:1.6;margin:0}.filters{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:10px;padding:13px;background:white;border:1px solid var(--line);border-radius:13px;margin-bottom:22px}.filters input,.filters select{min-width:0;width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#34453b;font:inherit;font-size:12px}.filters button{border:0;border-radius:8px;padding:0 17px;background:var(--green);color:#fff;font-weight:800;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}.photo{height:190px;position:relative;display:flex;align-items:end;padding:15px;background:linear-gradient(135deg,#b6c9b8,#718d7d)}.photo.p2{background:linear-gradient(135deg,#d8c6a7,#8e9d8b)}.photo.p3{background:linear-gradient(135deg,#b9c5d0,#667e8b)}.photo.p4{background:linear-gradient(135deg,#d6c5b9,#9b806e)}.photo.p5{background:linear-gradient(135deg,#c4d2b0,#738c64)}.photo.p6{background:linear-gradient(135deg,#c8c4b7,#8b8878)}.photo:after{content:"ILLUSTRATIVE PLACEHOLDER";position:absolute;inset:0;display:grid;place-items:center;color:#ffffffd9;font-size:10px;font-weight:900;letter-spacing:1.4px;text-shadow:0 1px 4px #24352a}.tag{position:relative;z-index:1;background:#fff;color:#243b30;border-radius:5px;padding:7px 9px;font-size:10px;font-weight:900}.card-body{padding:17px}.price{font-size:19px;font-weight:900;color:var(--green)}.title{font-size:15px;font-weight:850;margin:8px 0 5px;color:#253a30}.location{font-size:11px;color:#78847c}.features{display:flex;gap:13px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:15px;padding-top:13px;color:#59685f;font-size:11px}.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px}.type{font-size:10px;font-weight:800;color:#738078}.detail{border:1px solid #cbd8ce;border-radius:7px;padding:9px 11px;color:var(--green);background:white;font-weight:850;font-size:11px;cursor:pointer}.empty{grid-column:1/-1;padding:38px;text-align:center;background:white;border:1px dashed #cad5cb;border-radius:12px;color:var(--muted)}.trust{background:#edf2e9;border-radius:18px;padding:35px;display:grid;grid-template-columns:1fr 1fr;gap:30px}.trust h3{font-size:24px;letter-spacing:-.8px;margin:8px 0;color:#20382d}.trust p{font-size:13px;color:#64736a;line-height:1.7}.steps{display:grid;gap:12px}.step{display:flex;gap:12px;align-items:start;font-size:12px;color:#53635a}.step b{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:50%;background:#d7ef9b;color:#1c3a2f}.cta{margin:58px 0;background:#173c32;color:white;border-radius:18px;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:25px}.cta h2{font-size:27px;letter-spacing:-1px;margin:0 0 8px}.cta p{font-size:12px;color:#cfdbd2;margin:0}.footer{padding:25px 0 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:#77837a;font-size:11px}.modal{position:fixed;inset:0;background:#10231dcc;display:none;place-items:center;padding:20px;z-index:5}.modal.open{display:grid}.dialog{width:min(480px,100%);background:#fff;border-radius:15px;padding:25px}.dialog h3{margin:0 0 8px;color:var(--green)}.dialog p{color:#68756e;font-size:12px;line-height:1.6}.dialog label{display:block;font-size:11px;font-weight:800;margin:13px 0 6px}.dialog input,.dialog textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:12px}.dialog textarea{min-height:85px;resize:vertical}.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:17px}.btn.dark{background:var(--green);color:#fff}.btn.cancel{background:#edf1ec}.notice{background:#fff5dd;color:#6e531b;padding:10px;border-radius:8px;font-size:10px}
+    @media(max-width:800px){.nav{gap:13px}.nav a:not(.contact){display:none}.grid{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.filters button{min-height:40px}.trust{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:10px}}
+    @media(max-width:540px){.wrap{width:min(100% - 28px,1160px)}.top{height:68px}.brand{font-size:17px}.nav .contact{padding:10px 12px;font-size:11px}.hero{min-height:420px;padding:30px 23px;border-radius:16px}.hero h1{letter-spacing:-2px}.stats{gap:19px}.section{padding:48px 0}.grid{grid-template-columns:1fr}.photo{height:205px}.filters{grid-template-columns:1fr}.filters input{grid-column:auto}.trust{padding:24px}.cta{display:block;padding:27px}.cta .btn{margin-top:18px}.footer{display:block;line-height:1.8}}
+  </style>
+</head>
+<body>
+  <div class="demo-banner">PRIVATE CONCEPT DEMO · FICTIONAL BRAND & PROPERTIES · NOT A REAL ESTATE OFFER</div>
+  <header class="top wrap">
+    <a class="brand" href="#home"><span class="brand-mark">H</span><span>Haven & Key</span></a>
+    <nav class="nav" aria-label="Main navigation"><a href="#listings">Explore homes</a><a href="#process">Our process</a><a class="contact" href="#contact">Enquire now</a></nav>
+  </header>
+  <main id="home" class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">A clearer way to find your next place</div>
+        <h1>Find a place<br>to call <span style="color:#d7ef9b">home.</span></h1>
+        <p>A sample property showcase designed to make discovering homes, comparing details and requesting an inspection feel simple.</p>
+        <div class="actions"><a class="btn" href="#listings">Explore properties ↗</a><a class="btn ghost" href="#contact">Talk to an agent</a></div>
+        <div class="stats"><div><strong>Curated</strong><span>Sample listings</span></div><div><strong>Mobile-first</strong><span>Easy browsing</span></div><div><strong>Direct</strong><span>Enquiry journey</span></div></div>
+      </div>
+    </section>
+    <section id="listings" class="section">
+      <div class="section-head"><div><div class="kicker">Explore the collection</div><h2>Find a space that fits.</h2></div><p>Use the sample filters to explore the catalogue. Every property below is fictional and exists only to demonstrate the browsing experience.</p></div>
+      <div class="filters" role="search">
+        <input id="search" type="search" placeholder="Search area or property..." aria-label="Search properties">
+        <select id="kind" aria-label="Property type"><option value="">All property types</option><option>Apartment</option><option>Detached house</option><option>Terrace</option><option>Land</option></select>
+        <select id="purpose" aria-label="Listing purpose"><option value="">Rent or sale</option><option>For rent</option><option>For sale</option></select>
+        <button id="reset" type="button">Reset filters</button>
+      </div>
+      <div id="listing-grid" class="grid" aria-live="polite"></div>
+    </section>
+    <section id="process" class="trust">
+      <div><div class="kicker">A simple journey</div><h3>From shortlist to inspection.</h3><p>A client-ready version could guide visitors from property discovery to a clear enquiry, with accurate availability and verified details supplied by the agency.</p></div>
+      <div class="steps"><div class="step"><b>1</b><span><strong>Explore:</strong> browse available homes and compare key details.</span></div><div class="step"><b>2</b><span><strong>Ask:</strong> enquire about a specific listing through the preferred channel.</span></div><div class="step"><b>3</b><span><strong>Arrange:</strong> request an inspection and confirm next steps with the agent.</span></div></div>
+    </section>
+    <section id="contact" class="cta"><div><h2>Have a property in mind?</h2><p>This demo form is local-only and will not send or store your information.</p></div><button class="btn" id="open-enquiry" type="button">Request a sample enquiry ↗</button></section>
+  </main>
+  <footer class="footer wrap"><span>Haven & Key · Fictional concept demonstration</span><span>Concept prepared by JohnKay Fundz / SiteLift</span></footer>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+    <form class="dialog" id="enquiry-form">
+      <h3 id="dialog-title">Sample property enquiry</h3>
+      <p>This is a demonstration only. No message will be sent and no details will be saved.</p>
+      <div class="notice">DEMO ONLY — replace with the client's approved contact method after written approval.</div>
+      <label for="name">Your name</label><input id="name" required placeholder="Enter a sample name">
+      <label for="email">Email address</label><input id="email" type="email" required placeholder="you@example.com">
+      <label for="message">What would you like to know?</label><textarea id="message" required placeholder="I'm interested in..."></textarea>
+      <div class="dialog-actions"><button class="btn cancel" id="close-enquiry" type="button">Close</button><button class="btn dark" type="submit">Preview confirmation</button></div>
+    </form>
+  </div>
+  <script>
+    const properties = [
+      {id:1,name:"The Olive Residence",area:"Ikeja GRA",kind:"Apartment",purpose:"For rent",price:"₦4,500,000 / year",beds:3,baths:3,space:"Spacious layout",style:"p1"},
+      {id:2,name:"Maple Court Home",area:"Ogba",kind:"Detached house",purpose:"For sale",price:"₦185,000,000",beds:4,baths:4,space:"Private garden",style:"p2"},
+      {id:3,name:"The Cedar Terrace",area:"Omole Phase 1",kind:"Terrace",purpose:"For rent",price:"₦6,000,000 / year",beds:4,baths:4,space:"Gated community",style:"p3"},
+      {id:4,name:"Garden View Apartment",area:"Maryland",kind:"Apartment",purpose:"For sale",price:"₦92,000,000",beds:2,baths:2,space:"Balcony",style:"p4"},
+      {id:5,name:"Palm Grove Plot",area:"Arepo",kind:"Land",purpose:"For sale",price:"₦35,000,000",beds:0,baths:0,space:"Illustrative plot",style:"p5"},
+      {id:6,name:"The Courtyard House",area:"Magodo",kind:"Detached house",purpose:"For sale",price:"₦220,000,000",beds:5,baths:5,space:"Family living",style:"p6"}
+    ];
+    const grid=document.querySelector("#listing-grid");
+    const search=document.querySelector("#search"),kind=document.querySelector("#kind"),purpose=document.querySelector("#purpose");
+    function render(){
+      const q=search.value.trim().toLowerCase();
+      const found=properties.filter(p=>(!q||[p.name,p.area,p.kind].join(" ").toLowerCase().includes(q))&&(!kind.value||p.kind===kind.value)&&(!purpose.value||p.purpose===purpose.value));
+      grid.innerHTML=found.length?found.map(p=>`<article class="card"><div class="photo ${p.style}"><span class="tag">${p.purpose.toUpperCase()}</span></div><div class="card-body"><div class="price">${p.price}</div><div class="title">${p.name}</div><div class="location">⌖ ${p.area} · Lagos (illustrative)</div><div class="features"><span>${p.beds?p.beds+" beds":"Land"}</span><span>${p.baths?p.baths+" baths":"—"}</span><span>${p.space}</span></div><div class="card-foot"><span class="type">${p.kind.toUpperCase()} · DEMO</span><button class="detail" data-id="${p.id}">Enquire ↗</button></div></div></article>`).join(""):'<div class="empty">No sample properties match those filters. Try another search.</div>';
+      grid.querySelectorAll("[data-id]").forEach(btn=>btn.addEventListener("click",()=>openModal(properties.find(p=>p.id===Number(btn.dataset.id)))));
+    }
+    [search,kind,purpose].forEach(el=>el.addEventListener("input",render));
+    document.querySelector("#reset").addEventListener("click",()=>{search.value="";kind.value="";purpose.value="";render()});
+    const modal=document.querySelector("#modal"),form=document.querySelector("#enquiry-form");
+    function openModal(property){document.querySelector("#message").value=property?"I'm interested in the sample listing: "+property.name+" ("+property.area+").":"";modal.classList.add("open");document.querySelector("#name").focus()}
+    document.querySelector("#open-enquiry").addEventListener("click",()=>openModal());
+    document.querySelector("#close-enquiry").addEventListener("click",()=>modal.classList.remove("open"));
+    modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
+    form.addEventListener("submit",e=>{e.preventDefault();alert("Demo confirmation only. No enquiry was sent or stored.");form.reset();modal.classList.remove("open")});
+    render();
+  </script>
+</body>
+</html>
