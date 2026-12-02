@@ -341,6 +341,9 @@ function App() {
               >
                 Get help on WhatsApp <span aria-hidden="true">↗</span>
               </a>
+              <a className="button button-secondary" href="https://canva.link/9erjb239rp1nuow" target="_blank" rel="noreferrer">
+                View portfolio presentation
+              </a>
               <a className="button button-secondary" href="https://johnkayfundz.github.io/portfolio-website/" target="_blank" rel="noreferrer">
                 View my work
               </a>
