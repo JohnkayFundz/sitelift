@@ -250,6 +250,36 @@ function App() {
           </div>
         </section>
 
+        <section className="founder-section" id="about">
+          <div className="founder-copy">
+            <span className="section-kicker">ABOUT JOHNKAY FUNDZ</span>
+            <h2>Meet John Kalumba, founder of JohnKay Fundz.</h2>
+            <p>
+              I help small businesses strengthen their online presence through
+              practical website design, development, and improvement services.
+            </p>
+            <p>
+              Through SiteLift, I focus on professional, mobile-friendly
+              websites and useful improvements that help customers find
+              information, explore services, and make enquiries more easily.
+            </p>
+          </div>
+          <div className="founder-services">
+            <h3>How I can help</h3>
+            <ul>
+              <li>Business website design and development.</li>
+              <li>Website redesign and mobile responsiveness.</li>
+              <li>Website speed and technical SEO improvements.</li>
+              <li>Online stores and custom web applications.</li>
+            </ul>
+            <p>
+              My approach is built around clear communication, an agreed
+              project scope, transparent pricing, and practical solutions
+              shaped around your business goals.
+            </p>
+          </div>
+        </section>
+
         <section className="checker-section" id="checker">
           <div className="section-heading">
             <span className="section-kicker">START HERE</span>
