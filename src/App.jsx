@@ -158,6 +158,7 @@ function App() {
 
   return (
     <div className="site-shell">
+      <a className="skip-link" href="#home">Skip to main content</a>
       <header className="topbar">
         <a className="brand" href="#home" aria-label="SiteLift home">
           <span className="brand-mark">S</span>
@@ -174,7 +175,7 @@ function App() {
         </nav>
       </header>
 
-      <main id="home">
+      <main id="home" tabIndex="-1">
         <section className="hero">
           <div className="hero-copy">
             <div className="eyebrow">
@@ -310,7 +311,8 @@ function App() {
                 }}
                 required
               />
-              <select className="strategy-select" aria-label="Audit device" value={strategy} disabled={auditLoading} onChange={(event) => { setStrategy(event.target.value); setAuditMessage(""); setAuditResult(null); }}>
+              <label className="strategy-label" htmlFor="audit-strategy">Device</label>
+              <select id="audit-strategy" className="strategy-select" value={strategy} disabled={auditLoading} onChange={(event) => { setStrategy(event.target.value); setAuditMessage(""); setAuditResult(null); }}>
                 <option value="mobile">Mobile</option>
                 <option value="desktop">Desktop</option>
               </select>
