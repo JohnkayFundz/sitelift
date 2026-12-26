@@ -68,20 +68,22 @@ async function applyRateLimit(ip) {
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!baseUrl || !token) throw new Error("Rate limiter is not configured");
   const key = createHash("sha256").update(ip || "unknown").digest("hex");
-  const headers = { Authorization: `Bearer ${token}` };
-  const increment = await fetch(`${baseUrl}/incr/sitelift:intake:${key}`, {
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    "Content-Type": "application/json"
+  };
+  const pipeline = await fetch(`${baseUrl}/pipeline`, {
+    method: "POST",
     headers,
+    body: JSON.stringify([
+      ["INCR", `sitelift:intake:${key}`],
+      ["EXPIRE", `sitelift:intake:${key}`, 600]
+    ]),
     signal: AbortSignal.timeout(4000)
   });
-  if (!increment.ok) throw new Error("Rate limiter unavailable");
-  const result = await increment.json();
-  const count = Number(result.result);
-  if (count === 1) {
-    await fetch(`${baseUrl}/expire/sitelift:intake:${key}/600`, {
-      headers,
-      signal: AbortSignal.timeout(4000)
-    });
-  }
+  if (!pipeline.ok) throw new Error("Rate limiter unavailable");
+  const result = await pipeline.json();
+  const count = Number(result?.[0]?.result);
   return Number.isFinite(count) && count <= 5;
 }
 
