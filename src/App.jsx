@@ -3,6 +3,7 @@ import "./App.css";
 import AuditReportExport from "./components/AuditReportExport.jsx";
 import FixMyWebsiteOffer from "./components/FixMyWebsiteOffer.jsx";
 import AuditResultDetails from "./components/AuditResultDetails.jsx";
+import LeadEnquiryForm from "./components/LeadEnquiryForm.jsx";
 
 const WHATSAPP_NUMBER = "2348188880165";
 
@@ -357,6 +358,8 @@ function App() {
         </section>
 
         <FixMyWebsiteOffer />
+
+        <LeadEnquiryForm />
 
         <section className="conversion-section" id="get-help">
           <div className="conversion-copy">
