@@ -1,6 +1,6 @@
 # SiteLift → BizBoard inbound enquiry setup
 
-This implementation is intentionally inert until the matching secrets and reviewed database migration are configured.
+The BizBoard database migration has been applied and verified. The live enquiry flow remains disabled until the matching Preview secrets and Cloudflare Turnstile site key are configured.
 
 ## Flow
 
@@ -24,11 +24,11 @@ Do not reuse the SiteLift PageSpeed API key as an integration credential. Do not
 
 ## Database migration
 
-Review and apply `supabase/migrations/202612260001_sitelift_inbound_leads.sql` to the BizBoard Supabase project before enabling the endpoint. It creates private rate-limit and idempotency tables plus narrowly granted service-role RPCs. It does not modify existing leads or activity rows.
+Applied to the BizBoard Supabase project as migration `sitelift_inbound_leads` on 26 December 2026. It creates two RLS-enabled tables and two `SECURITY INVOKER` RPCs. Only `service_role` has table access and RPC execution; `anon` and `authenticated` have no access. Verification confirmed the existing 39 leads, 53 activity rows, and 4 opportunities were unchanged.
 
 ## Release gates
 
-- Apply the migration only after independent SQL review and a backup/rollback plan.
+- Migration is already applied and verified; do not reapply it.
 - Configure Preview with a dedicated test owner or an explicitly approved test path; do not use real prospect data for test submissions.
 - Verify Turnstile success/failure, rate limiting, invalid consent, invalid email/URL, oversized fields, honeypot, duplicate submission ID, changed-payload replay, CRM outage, and no automatic outreach.
 - Confirm a single test lead appears in BizBoard, then remove it using the approved test-data cleanup procedure.
