@@ -6,7 +6,7 @@ This implementation is intentionally inert until the matching secrets and review
 
 1. A visitor explicitly requests contact through the SiteLift enquiry form and checks the contact-consent box.
 2. Cloudflare Turnstile verifies the browser challenge.
-3. The SiteLift server applies an Upstash Redis rate limit and validates all submitted fields.
+3. The SiteLift server applies a private Supabase rate limit using a short-lived SHA-256 IP hash and validates all submitted fields.
 4. The server calls the private Supabase RPC. A UUID submission ID and payload hash make retries idempotent.
 5. BizBoard receives one `crm_leads` row with source `SiteLift` and status `New Lead`. No outreach, opportunity, proposal, score, or follow-up is created automatically.
 
@@ -18,16 +18,13 @@ Configure these as **server-only** variables on SiteLift Preview first:
 - `CRM_SUPABASE_SERVICE_ROLE_KEY`: service-role key; never expose it to the browser.
 - `CRM_OWNER_ID`: the verified JohnKay Fundz owner UUID from BizBoard.
 - `TURNSTILE_SECRET_KEY`: Cloudflare Turnstile secret key.
-- `UPSTASH_REDIS_REST_URL`: Upstash Redis REST URL.
-- `UPSTASH_REDIS_REST_TOKEN`: Upstash Redis REST token.
-
 Set `VITE_TURNSTILE_SITE_KEY` as a public build variable for Preview. It is a public site key, not a secret.
 
 Do not reuse the SiteLift PageSpeed API key as an integration credential. Do not place any service-role or Turnstile secret in a `VITE_*` variable.
 
 ## Database migration
 
-Review and apply `supabase/migrations/202612260001_sitelift_inbound_leads.sql` to the BizBoard Supabase project before enabling the endpoint. It creates a private idempotency table and a narrowly granted service-role RPC. It does not modify existing leads or activity rows.
+Review and apply `supabase/migrations/202612260001_sitelift_inbound_leads.sql` to the BizBoard Supabase project before enabling the endpoint. It creates private rate-limit and idempotency tables plus narrowly granted service-role RPCs. It does not modify existing leads or activity rows.
 
 ## Release gates
 
