@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHmac } from "node:crypto";
 
 const MAX_BODY_BYTES = 8 * 1024;
 const ALLOWED_INTERESTS = new Set([
@@ -49,7 +49,7 @@ function sameOrigin(req) {
   }
 }
 
-async function verifyTurnstile(token, secret, remoteIp) {
+async function verifyTurnstile(token, secret, remoteIp, expectedHost) {
   const body = new URLSearchParams({ secret, response: token });
   if (remoteIp) body.set("remoteip", remoteIp);
   const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
@@ -60,11 +60,11 @@ async function verifyTurnstile(token, secret, remoteIp) {
   });
   if (!response.ok) return false;
   const result = await response.json();
-  return result.success === true;
+  return result.success === true && result.hostname === expectedHost;
 }
 
 async function applyRateLimit(ip, supabaseUrl, serviceKey) {
-  const ipHash = createHash("sha256").update(ip || "unknown").digest("hex");
+  const ipHash = createHmac("sha256", serviceKey).update(ip || "unknown").digest("hex");
   const response = await fetch(`${supabaseUrl.replace(/\\/$/, "")}/rest/v1/rpc/consume_sitelift_rate_limit`, {
     method: "POST",
     headers: {
@@ -136,7 +136,8 @@ export default async function handler(req, res) {
     if (!(await applyRateLimit(remoteIp, supabaseUrl, serviceKey))) {
       return send(res, 429, { error: "Too many attempts. Please wait a few minutes and try again." });
     }
-    if (!(await verifyTurnstile(token, turnstileSecret, remoteIp))) {
+    const expectedHost = req.headers["x-forwarded-host"] || req.headers.host;
+    if (!(await verifyTurnstile(token, turnstileSecret, remoteIp, expectedHost))) {
       return send(res, 400, { error: "Please complete the anti-spam check and try again." });
     }
 
@@ -152,7 +153,7 @@ export default async function handler(req, res) {
       serviceInterest,
       message
     };
-    const payloadHash = createHash("sha256").update(JSON.stringify(payload)).digest("hex");
+    const payloadHash = createHmac("sha256", serviceKey).update(JSON.stringify(payload)).digest("hex");
     const response = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/rpc/submit_sitelift_lead`, {
       method: "POST",
       headers: {
