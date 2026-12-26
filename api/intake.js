@@ -11,7 +11,8 @@ const ALLOWED_INTERESTS = new Set([
 ]);
 
 function send(res, status, payload) {
-  res.status(status).setHeader("Content-Type", "application/json; charset=utf-8");
+  res.status(status);
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
   return res.json(payload);
 }
