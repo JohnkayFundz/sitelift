@@ -65,8 +65,9 @@ async function verifyTurnstile(token, secret, remoteIp, expectedHost) {
 }
 
 async function applyRateLimit(ip, supabaseUrl, serviceKey) {
+  const baseUrl = supabaseUrl.endsWith("/") ? supabaseUrl.slice(0, -1) : supabaseUrl;
   const ipHash = createHmac("sha256", serviceKey).update(ip || "unknown").digest("hex");
-  const response = await fetch(`${supabaseUrl.replace(/\\/$/, "")}/rest/v1/rpc/consume_sitelift_rate_limit`, {
+  const response = await fetch(`${baseUrl}/rest/v1/rpc/consume_sitelift_rate_limit`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
