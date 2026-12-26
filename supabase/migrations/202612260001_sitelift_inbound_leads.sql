@@ -28,7 +28,7 @@ create or replace function public.submit_sitelift_lead(
 returns jsonb
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = pg_catalog, public, pg_temp
 as $$
 declare
   v_inserted uuid;
@@ -88,6 +88,7 @@ revoke all on function public.submit_sitelift_lead(uuid, text, uuid, text, text,
 grant execute on function public.submit_sitelift_lead(uuid, text, uuid, text, text, text, text, text, text, text) to service_role;
 
     or p_owner_id is null
+    or p_service_interest is null
     or p_service_interest not in ('Website audit and improvements', 'Business website', 'E-commerce website', 'Website redesign', 'Custom web application', 'Collaboration or other')
     or length(trim(coalesce(p_company, ''))) < 2
     or length(trim(coalesce(p_contact_name, ''))) < 2
@@ -154,7 +155,7 @@ create or replace function public.consume_sitelift_rate_limit(p_ip_hash text)
 returns boolean
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = pg_catalog, public, pg_temp
 as $
 declare
   v_window timestamptz;
@@ -186,7 +187,7 @@ create or replace function public.submit_sitelift_lead(
 returns jsonb
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = pg_catalog, public, pg_temp
 as $$
 declare
   v_inserted uuid;
@@ -345,7 +346,7 @@ create or replace function public.submit_sitelift_lead(
 returns jsonb
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = pg_catalog, public, pg_temp
 as $$
 declare
   v_inserted uuid;
