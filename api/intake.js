@@ -63,28 +63,20 @@ async function verifyTurnstile(token, secret, remoteIp) {
   return result.success === true;
 }
 
-async function applyRateLimit(ip) {
-  const baseUrl = process.env.UPSTASH_REDIS_REST_URL?.replace(/\/$/, "");
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!baseUrl || !token) throw new Error("Rate limiter is not configured");
-  const key = createHash("sha256").update(ip || "unknown").digest("hex");
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    "Content-Type": "application/json"
-  };
-  const pipeline = await fetch(`${baseUrl}/pipeline`, {
+async function applyRateLimit(ip, supabaseUrl, serviceKey) {
+  const ipHash = createHash("sha256").update(ip || "unknown").digest("hex");
+  const response = await fetch(`${supabaseUrl.replace(/\\/$/, "")}/rest/v1/rpc/consume_sitelift_rate_limit`, {
     method: "POST",
-    headers,
-    body: JSON.stringify([
-      ["INCR", `sitelift:intake:${key}`],
-      ["EXPIRE", `sitelift:intake:${key}`, 600]
-    ]),
-    signal: AbortSignal.timeout(4000)
+    headers: {
+      "Content-Type": "application/json",
+      apikey: serviceKey,
+      Authorization: `Bearer ${serviceKey}`
+    },
+    body: JSON.stringify({ p_ip_hash: ipHash }),
+    signal: AbortSignal.timeout(5000)
   });
-  if (!pipeline.ok) throw new Error("Rate limiter unavailable");
-  const result = await pipeline.json();
-  const count = Number(result?.[0]?.result);
-  return Number.isFinite(count) && count <= 5;
+  if (!response.ok) throw new Error("Rate limiter unavailable");
+  return (await response.json()) === true;
 }
 
 export default async function handler(req, res) {
@@ -132,8 +124,7 @@ export default async function handler(req, res) {
   const serviceKey = process.env.CRM_SUPABASE_SERVICE_ROLE_KEY;
   const ownerId = process.env.CRM_OWNER_ID;
   const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
-  const rateLimitConfigured = process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!supabaseUrl || !serviceKey || !ownerId || !turnstileSecret || !rateLimitConfigured) {
+  if (!supabaseUrl || !serviceKey || !ownerId || !turnstileSecret) {
     return send(res, 503, { error: "The enquiry service is temporarily unavailable. Please use the email contact option." });
   }
 
@@ -142,7 +133,7 @@ export default async function handler(req, res) {
     (typeof forwardedFor === "string" ? forwardedFor.split(",")[0].trim() : "");
 
   try {
-    if (!(await applyRateLimit(remoteIp))) {
+    if (!(await applyRateLimit(remoteIp, supabaseUrl, serviceKey))) {
       return send(res, 429, { error: "Too many attempts. Please wait a few minutes and try again." });
     }
     if (!(await verifyTurnstile(token, turnstileSecret, remoteIp))) {
