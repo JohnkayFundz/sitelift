@@ -6,8 +6,8 @@ This implementation is intentionally inert until the matching secrets and review
 
 1. A visitor explicitly requests contact through the SiteLift enquiry form and checks the contact-consent box.
 2. Cloudflare Turnstile verifies the browser challenge.
-3. The SiteLift server applies a private Supabase rate limit using a short-lived SHA-256 IP hash and validates all submitted fields.
-4. The server calls the private Supabase RPC. A UUID submission ID and payload hash make retries idempotent.
+3. The SiteLift server applies a private Supabase rate limit using a short-lived keyed SHA-256 IP hash and validates all submitted fields.
+4. The server calls the private Supabase RPC. A UUID submission ID and keyed payload hash make retries idempotent.
 5. BizBoard receives one `crm_leads` row with source `SiteLift` and status `New Lead`. No outreach, opportunity, proposal, score, or follow-up is created automatically.
 
 ## Required Vercel variables
