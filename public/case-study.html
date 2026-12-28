@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b50">
+  <title>SiteLift Website Audit Case Study | SiteLift by JohnKay Fundz</title>
+  <meta name="description" content="See how SiteLift audits its own website using Google Lighthouse, what the mobile and desktop results show, and which improvements were identified.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://sitelift.vercel.app/case-study.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SiteLift by JohnKay Fundz">
+  <meta property="og:title" content="SiteLift Website Audit Case Study">
+  <meta property="og:description" content="A transparent example of SiteLift's mobile and desktop website audit process.">
+  <meta property="og:url" content="https://sitelift.vercel.app/case-study.html">
+  <style>
+    :root{color-scheme:light;--ink:#17233b;--muted:#65738b;--blue:#2459e0;--line:#e1e8f3;--soft:#f5f8ff;--navy:#172b50}
+    *{box-sizing:border-box}body{margin:0;background:#f7f9fd;color:var(--ink);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:var(--blue)}.wrap{width:min(980px,calc(100% - 36px));margin:auto}
+    header{background:var(--navy);color:#fff;padding:18px 0}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px}
+    .brand{color:#fff;text-decoration:none;font-weight:850;font-size:1.15rem;letter-spacing:-.03em}.brand span{display:block;color:#bdcbed;font-size:.72rem;font-weight:500;letter-spacing:0}
+    header nav{display:flex;gap:18px;flex-wrap:wrap}header nav a{color:#fff;text-decoration:none;font-size:.9rem}
+    main{padding:52px 0 70px}.eyebrow{color:var(--blue);font-size:.75rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+    h1{max-width:800px;margin:10px 0 16px;font-size:clamp(2.2rem,6vw,3.7rem);line-height:1.08;letter-spacing:-.055em}
+    h2{margin:38px 0 12px;font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;letter-spacing:-.035em}
+    h3{margin:0 0 8px;font-size:1.05rem}p,li{color:var(--muted)}.lede{max-width:760px;font-size:1.12rem}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 32px}.button{display:inline-block;padding:12px 18px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:750}.button.secondary{background:#fff;color:var(--navy);border:1px solid var(--line)}
+    .notice{padding:16px 18px;border:1px solid #dbe5fb;border-left:4px solid var(--blue);border-radius:12px;background:#fff;color:#52617a;font-size:.92rem}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+    .score{padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff}.score small{display:block;color:var(--muted);font-size:.75rem}.score strong{display:block;margin-top:4px;font-size:2rem;line-height:1.2}.score span{font-size:.78rem;color:var(--muted)}
+    .panel{padding:22px;border:1px solid var(--line);border-radius:16px;background:#fff;margin:16px 0}.table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{color:#34435e;font-size:.82rem}td{color:var(--muted)}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two .panel{margin:0}
+    .steps{padding-left:22px}.steps li{padding:5px 0}.small{font-size:.88rem}
+    footer{padding:26px 0;border-top:1px solid var(--line);background:#fff}footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:.85rem}
+    @media(max-width:680px){header .wrap{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.score strong{font-size:1.7rem}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/">SiteLift<span>by JohnKay Fundz</span></a><nav aria-label="Main navigation"><a href="/">Free website audit</a><a href="/website-audit-checklist.html">50-point checklist</a></nav></div></header>
+<main class="wrap">
+  <span class="eyebrow">Transparent product demonstration</span>
+  <h1>We audited our own website first.</h1>
+  <p class="lede">Before asking a business to trust SiteLift with its website review, we used the same mobile and desktop Lighthouse workflow on SiteLift itself. Here is what the test reported—and what still deserved attention.</p>
+  <div class="actions"><a class="button" href="/">Run a free website audit</a><a class="button secondary" href="/website-audit-checklist.html">Open the 50-point checklist</a></div>
+  <div class="notice"><strong>Important context:</strong> This is a self-audit demonstration, not a client project, customer testimonial, independent certification, or claim that every recommendation has been implemented. Results are the recorded runs from 23 December 2026 and may vary on a later test.</div>
+
+  <h2>Recorded Lighthouse scores</h2>
+  <p>SiteLift was tested using Google PageSpeed Insights / Lighthouse on both device strategies.</p>
+  <div class="grid" aria-label="Lighthouse category scores">
+    <div class="score"><small>Mobile performance</small><strong>100</strong><span>out of 100</span></div>
+    <div class="score"><small>Mobile accessibility</small><strong>93</strong><span>out of 100</span></div>
+    <div class="score"><small>Desktop performance</small><strong>100</strong><span>out of 100</span></div>
+    <div class="score"><small>Desktop accessibility</small><strong>96</strong><span>out of 100</span></div>
+  </div>
+  <div class="panel table-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>Mobile</th><th>Desktop</th></tr></thead>
+      <tbody>
+        <tr><td>Performance</td><td>100</td><td>100</td></tr>
+        <tr><td>Accessibility</td><td>93</td><td>96</td></tr>
+        <tr><td>Best Practices</td><td>100</td><td>100</td></tr>
+        <tr><td>SEO</td><td>100</td><td>100</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Selected lab measurements</h2>
+  <div class="panel table-wrap">
+    <table>
+      <thead><tr><th>Metric</th><th>Mobile</th><th>Desktop</th></tr></thead>
+      <tbody>
+        <tr><td>Largest Contentful Paint (LCP)</td><td>0.9 s</td><td>0.2 s</td></tr>
+        <tr><td>First Contentful Paint (FCP)</td><td>0.9 s</td><td>0.2 s</td></tr>
+        <tr><td>Cumulative Layout Shift (CLS)</td><td>0</td><td>0</td></tr>
+        <tr><td>Speed Index</td><td>0.9 s</td><td>0.3 s</td></tr>
+        <tr><td>Total Blocking Time (TBT)</td><td>0 ms</td><td>0 ms</td></tr>
+        <tr><td>Time to Interactive</td><td>0.9 s</td><td>0.2 s</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What the audit still flagged</h2>
+  <div class="two">
+    <section class="panel"><h3>Accessibility details</h3><p>Both recorded runs flagged colour-contrast combinations and accessible names that did not fully match visible labels. The mobile run also flagged touch targets that could be easier to use.</p></section>
+    <section class="panel"><h3>Performance opportunities</h3><p>The runs estimated 45 KiB of potential unused-JavaScript savings. Render-blocking resources were also reported, with a 150 ms estimated opportunity in the mobile run.</p></section>
+  </div>
+  <p class="small">These are audit opportunities, not guaranteed improvements. The affected elements should be inspected before deciding what to change.</p>
+
+  <h2>Our suggested improvement order</h2>
+  <ol class="steps">
+    <li>Review flagged colour combinations and improve contrast where needed.</li>
+    <li>Check control semantics and accessible names against their visible labels.</li>
+    <li>Improve the size and spacing of mobile touch targets.</li>
+    <li>Inspect JavaScript loading and split or defer code only where it helps.</li>
+    <li>Review render-blocking resources, then repeat mobile and desktop tests.</li>
+  </ol>
+
+  <h2>What this demonstrates—and what it does not</h2>
+  <div class="panel">
+    <p><strong>It demonstrates:</strong> SiteLift can run mobile and desktop Lighthouse audits, show category scores and lab measurements, and surface practical areas for further review.</p>
+    <p><strong>It does not prove:</strong> that a website will rank higher, receive more traffic, generate enquiries, increase sales, or provide the same experience to every visitor. Lighthouse lab results vary with test conditions, and these LCP/CLS values are lab measurements rather than real-user field data. INP was not measured in this report.</p>
+  </div>
+
+  <h2>Want to review your own website?</h2>
+  <p>Run the free audit, review the findings, and decide which improvements are worth prioritising. If you need implementation help, you can send an enquiry—scope and pricing are agreed before paid work begins.</p>
+  <div class="actions"><a class="button" href="/">Start your free audit</a><a class="button secondary" href="mailto:johnkayfundz@gmail.com?subject=SiteLift%20website%20review%20enquiry">Email JohnKay Fundz</a></div>
+  <p class="small">Audit record: SiteLift self-audit, 23 December 2026. Contact: johnkayfundz@gmail.com.</p>
+</main>
+<footer><div class="wrap"><span>SiteLift by JohnKay Fundz</span><span><a href="/">Free website audit</a> · <a href="/website-audit-checklist.html">Website checklist</a></span></div></footer>
+</body>
+</html>
