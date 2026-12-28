@@ -172,6 +172,7 @@ function App() {
         <nav className="navigation" aria-label="Main navigation">
           <a href="#how-it-works">How it works</a>
           <a href="#checklist">Free checklist</a>
+          <a href="/case-study.html">Our self-audit</a>
           <a className="nav-cta" href="#checker">Check my website ↗</a>
         </nav>
       </header>
@@ -527,6 +528,7 @@ function App() {
           <a href="/website-speed-test.html">Website speed test guide</a>
           <a href="/website-seo-checker.html">Website SEO checker guide</a>
           <a href="/website-audit-checklist.html">Small business audit checklist</a>
+          <a href="/case-study.html">SiteLift self-audit case study</a>
         </nav>
         <a href="#home">Back to top ↑</a>
       </footer>
