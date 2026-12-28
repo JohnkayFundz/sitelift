@@ -1,4 +1,5 @@
 import { createHmac } from "node:crypto";
+import { isIP } from "node:net";
 
 const MAX_BODY_BYTES = 8 * 1024;
 const ALLOWED_INTERESTS = new Set([
@@ -22,13 +23,13 @@ function clean(value, maxLength) {
 }
 
 function validEmail(value) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) && value.length <= 254;
+  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value) && value.length <= 254;
 }
 
 function validWebsite(value) {
   if (!value) return true;
   try {
-    const url = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`);
+    const url = new URL(/^https?:\\/\\//i.test(value) ? value : `https://${value}`);
     return ["http:", "https:"].includes(url.protocol) &&
       Boolean(url.hostname.includes(".")) &&
       !url.username && !url.password &&
@@ -50,9 +51,18 @@ function sameOrigin(req) {
   }
 }
 
+// Only trust Vercel's platform-provided client IP header. Never fall back to
+// x-forwarded-for, which may contain attacker-controlled values.
+function trustedVercelIp(req) {
+  const value = req.headers["x-vercel-forwarded-for"];
+  if (typeof value !== "string" || !value.trim()) return "";
+  const candidate = value.split(",")[0].trim();
+  return isIP(candidate) ? candidate : "";
+}
+
 async function verifyTurnstile(token, secret, remoteIp, expectedHost) {
   const body = new URLSearchParams({ secret, response: token });
-  if (remoteIp) body.set("remoteip", remoteIp);
+  body.set("remoteip", remoteIp);
   const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -66,7 +76,7 @@ async function verifyTurnstile(token, secret, remoteIp, expectedHost) {
 
 async function applyRateLimit(ip, supabaseUrl, serviceKey) {
   const baseUrl = supabaseUrl.endsWith("/") ? supabaseUrl.slice(0, -1) : supabaseUrl;
-  const ipHash = createHmac("sha256", serviceKey).update(ip || "unknown").digest("hex");
+  const ipHash = createHmac("sha256", serviceKey).update(ip).digest("hex");
   const response = await fetch(`${baseUrl}/rest/v1/rpc/consume_sitelift_rate_limit`, {
     method: "POST",
     headers: {
@@ -81,6 +91,15 @@ async function applyRateLimit(ip, supabaseUrl, serviceKey) {
   return (await response.json()) === true;
 }
 
+function bodyByteLength(body) {
+  try {
+    if (typeof body === "string" || Buffer.isBuffer(body)) return Buffer.byteLength(body);
+    return Buffer.byteLength(JSON.stringify(body));
+  } catch {
+    return Number.POSITIVE_INFINITY;
+  }
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -88,12 +107,21 @@ export default async function handler(req, res) {
   }
   if (!sameOrigin(req)) return send(res, 403, { error: "Request could not be verified." });
 
-  const rawLength = Number(req.headers["content-length"] || 0);
-  if (rawLength > MAX_BODY_BYTES) return send(res, 413, { error: "Please shorten your enquiry and try again." });
+  const rawLengthHeader = req.headers["content-length"];
+  if (rawLengthHeader !== undefined) {
+    const declaredLength = Number(rawLengthHeader);
+    if (!Number.isSafeInteger(declaredLength) || declaredLength < 0 || declaredLength > MAX_BODY_BYTES) {
+      return send(res, 413, { error: "Please shorten your enquiry and try again." });
+    }
+  }
+
+  if (bodyByteLength(req.body) > MAX_BODY_BYTES) {
+    return send(res, 413, { error: "Please shorten your enquiry and try again." });
+  }
 
   let body = req.body;
-  if (typeof body === "string") {
-    try { body = JSON.parse(body); } catch { body = null; }
+  if (typeof body === "string" || Buffer.isBuffer(body)) {
+    try { body = JSON.parse(body.toString()); } catch { body = null; }
   }
   if (!body || typeof body !== "object" || Array.isArray(body)) {
     return send(res, 400, { error: "Please check the form and try again." });
@@ -117,7 +145,7 @@ export default async function handler(req, res) {
     !ALLOWED_INTERESTS.has(serviceInterest) ||
     body.contactConsent !== true ||
     !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(submissionId) ||
-    message.length > 1200 || phone.length > 40 || !token
+    !token
   ) {
     return send(res, 400, { error: "Please complete the required fields and consent before submitting." });
   }
@@ -130,9 +158,8 @@ export default async function handler(req, res) {
     return send(res, 503, { error: "The enquiry service is temporarily unavailable. Please use the email contact option." });
   }
 
-  const forwardedFor = req.headers["x-forwarded-for"];
-  const remoteIp = req.headers["x-vercel-forwarded-for"] ||
-    (typeof forwardedFor === "string" ? forwardedFor.split(",")[0].trim() : "");
+  const remoteIp = trustedVercelIp(req);
+  if (!remoteIp) return send(res, 403, { error: "Request could not be verified." });
 
   try {
     if (!(await applyRateLimit(remoteIp, supabaseUrl, serviceKey))) {
@@ -144,19 +171,11 @@ export default async function handler(req, res) {
     }
 
     const normalizedWebsite = website
-      ? (/^https?:\/\//i.test(website) ? website : `https://${website}`)
+      ? (/^https?:\\/\\//i.test(website) ? website : `https://${website}`)
       : "";
-    const payload = {
-      company,
-      contactName,
-      email,
-      phone,
-      website: normalizedWebsite,
-      serviceInterest,
-      message
-    };
+    const payload = { company, contactName, email, phone, website: normalizedWebsite, serviceInterest, message };
     const payloadHash = createHmac("sha256", serviceKey).update(JSON.stringify(payload)).digest("hex");
-    const response = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/rpc/submit_sitelift_lead`, {
+    const response = await fetch(`${supabaseUrl.replace(/\\/$/, "")}/rest/v1/rpc/submit_sitelift_lead`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
