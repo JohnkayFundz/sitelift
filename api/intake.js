@@ -23,13 +23,13 @@ function clean(value, maxLength) {
 }
 
 function validEmail(value) {
-  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value) && value.length <= 254;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) && value.length <= 254;
 }
 
 function validWebsite(value) {
   if (!value) return true;
   try {
-    const url = new URL(/^https?:\\/\\//i.test(value) ? value : `https://${value}`);
+    const url = new URL(/^https?:\/\//i.test(value) ? value : "https://" + value);
     return ["http:", "https:"].includes(url.protocol) &&
       Boolean(url.hostname.includes(".")) &&
       !url.username && !url.password &&
@@ -77,12 +77,12 @@ async function verifyTurnstile(token, secret, remoteIp, expectedHost) {
 async function applyRateLimit(ip, supabaseUrl, serviceKey) {
   const baseUrl = supabaseUrl.endsWith("/") ? supabaseUrl.slice(0, -1) : supabaseUrl;
   const ipHash = createHmac("sha256", serviceKey).update(ip).digest("hex");
-  const response = await fetch(`${baseUrl}/rest/v1/rpc/consume_sitelift_rate_limit`, {
+  const response = await fetch(baseUrl + "/rest/v1/rpc/consume_sitelift_rate_limit", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       apikey: serviceKey,
-      Authorization: `Bearer ${serviceKey}`
+      Authorization: "Bearer " + serviceKey
     },
     body: JSON.stringify({ p_ip_hash: ipHash }),
     signal: AbortSignal.timeout(5000)
@@ -171,16 +171,16 @@ export default async function handler(req, res) {
     }
 
     const normalizedWebsite = website
-      ? (/^https?:\\/\\//i.test(website) ? website : `https://${website}`)
+      ? (/^https?:\/\//i.test(website) ? website : "https://" + website)
       : "";
     const payload = { company, contactName, email, phone, website: normalizedWebsite, serviceInterest, message };
     const payloadHash = createHmac("sha256", serviceKey).update(JSON.stringify(payload)).digest("hex");
-    const response = await fetch(`${supabaseUrl.replace(/\\/$/, "")}/rest/v1/rpc/submit_sitelift_lead`, {
+    const response = await fetch(supabaseUrl.replace(/\/$/, "") + "/rest/v1/rpc/submit_sitelift_lead", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`
+        Authorization: "Bearer " + serviceKey
       },
       body: JSON.stringify({
         p_submission_id: submissionId,
