@@ -161,7 +161,7 @@ function App() {
     <div className="site-shell">
       <a className="skip-link" href="#home">Skip to main content</a>
       <header className="topbar">
-        <a className="brand" href="#home" aria-label="SiteLift home">
+        <a className="brand" href="#home" aria-label="SiteLift by JohnKay Fundz home">
           <span className="brand-mark">S</span>
           <span>
             <strong>SiteLift</strong>
@@ -213,7 +213,7 @@ function App() {
             </div>
           </div>
 
-          <div className="preview-card" aria-label="SiteLift audit categories">
+          <div className="preview-card">
             <div className="preview-top">
               <div>
                 <span className="preview-label">YOUR WEBSITE TOOLKIT</span>
