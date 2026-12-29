@@ -212,3 +212,21 @@ textarea:focus-visible, summary:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+/* Accessibility contrast pass: keep secondary text readable on light surfaces. */
+.brand small,
+.report-export-card p,
+.package-payment span,
+.package-payment-note,
+.metrics-list dt,
+.group-count,
+.item-number,
+.checklist-disclaimer,
+.lead-form-footnote,
+.score-rating.rating-unknown {
+  color: #526779;
+}
+.conversion-note {
+  color: #d9e7e9 !important;
+}
