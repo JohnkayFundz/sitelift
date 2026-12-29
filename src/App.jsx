@@ -161,8 +161,8 @@ function App() {
     <div className="site-shell">
       <a className="skip-link" href="#home">Skip to main content</a>
       <header className="topbar">
-        <a className="brand" href="#home" aria-label="SiteLift by JohnKay Fundz home">
-          <span className="brand-mark">S</span>
+        <a className="brand" href="#home" aria-label="SiteLift by JohnKay Fundz">
+          <span className="brand-mark" aria-hidden="true">S</span>
           <span>
             <strong>SiteLift</strong>
             <small>by JohnKay Fundz</small>
@@ -519,8 +519,8 @@ function App() {
       </main>
 
       <footer className="footer">
-        <a className="brand footer-brand" href="#home">
-          <span className="brand-mark">S</span>
+        <a className="brand footer-brand" href="#home" aria-label="SiteLift by JohnKay Fundz">
+          <span className="brand-mark" aria-hidden="true">S</span>
           <span><strong>SiteLift</strong><small>by JohnKay Fundz</small></span>
         </a>
         <p>Practical website improvement for growing businesses.</p>
